@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineFlow - Admin Orders</title>
+  <link rel="stylesheet" href="Orders.css">
+</head>
+<body>
+
+  <div class="orders-container">
+    <h1>🍽️ DineFlow Admin - Orders</h1>
+    <p>Manage all customer orders</p>
+
+    <button onclick="loadOrders()" class="refresh-btn">
+      🔄 Refresh Orders
+    </button>
+
+    <div id="orders-container">
+      <p>Loading orders...</p>
+    </div>
+
+    <a href="admin-dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <script src="admin-orders.js"></script>
+</body>
+</html>

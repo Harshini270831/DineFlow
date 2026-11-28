@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Login</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #fff3e0, #ffcc80);
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        width: 100%;
+        max-width: 420px;
+        padding: 32px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      h1 {
+        text-align: center;
+        color: #e65100;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 25px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .tabs button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 7px;
+        background: #eee;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .tabs button.active {
+        background: #e65100;
+        color: white;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+        color: #444;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        font-size: 15px;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #e65100;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 7px;
+        background: #e65100;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+
+      .submit-btn:hover {
+        background: #bf360c;
+      }
+
+      .switch {
+        text-align: center;
+        margin-top: 20px;
+        color: #666;
+      }
+
+      .switch a {
+        color: #e65100;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      #message {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      @media (max-width: 400px) {
+        .container {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🍽️ DineFlow</h1>
+      <p class="subtitle">Welcome to DineFlow Restaurant</p>
+
+      <div class="tabs">
+        <button id="customerTab" class="active" onclick="setMode('customer')">
+          Customer
+        </button>
+
+        <button id="adminTab" onclick="setMode('admin')">Admin</button>
+      </div>
+
+      <h2 id="formTitle" style="text-align: center; margin-bottom: 20px">
+        Customer Login
+      </h2>
+
+      <form id="authForm">
+        <div class="form-group hidden" id="nameGroup">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Login</button>
+      </form>
+
+      <p class="switch" id="switchText">
+        Don't have an account?
+        <a onclick="setMode('register')">Register here</a>
+      </p>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </div>
+
+    <script>
+      const API_URL = "http://localhost:5000/api/auth";
+
+      let mode = "customer";
+
+      function setMode(newMode) {
+        mode = newMode;
+
+        const isRegister = mode === "register";
+        const isAdmin = mode === "admin";
+
+        document
+          .getElementById("nameGroup")
+          .classList.toggle("hidden", !isRegister);
+
+        document.getElementById("name").required = isRegister;
+
+        document.getElementById("formTitle").textContent = isRegister
+          ? "Create Account"
+          : isAdmin
+            ? "Admin Login"
+            : "Customer Login";
+
+        document.getElementById("submitBtn").textContent = isRegister
+          ? "Register"
+          : "Login";
+
+        document
+          .getElementById("customerTab")
+          .classList.toggle("active", !isAdmin);
+
+        document.getElementById("adminTab").classList.toggle("active", isAdmin);
+
+        document.getElementById("switchText").innerHTML = isAdmin
+          ? "Administrator access only"
+          : isRegister
+            ? "Already registered? <a onclick=\"setMode('customer')\">Login here</a>"
+            : "Don't have an account? <a onclick=\"setMode('register')\">Register here</a>";
+
+        document.getElementById("message").textContent = "";
+      }
+
+      document
+        .getElementById("authForm")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const name = document.getElementById("name").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          const message = document.getElementById("message");
+          const submitBtn = document.getElementById("submitBtn");
+
+          message.style.color = "#c62828";
+
+          if (mode === "register" && !name) {
+            message.textContent = "Please enter your name.";
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Please wait...";
+
+          try {
+            const endpoint = mode === "register" ? "/register" : "/login";
+
+            const payload =
+              mode === "register"
+                ? { name, email, password }
+                : { email, password };
+
+            const response = await fetch(API_URL + endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(payload),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.message || "Authentication failed");
+            }
+
+            if (mode === "register") {
+              message.style.color = "green";
+              message.textContent = "Registration successful! Please log in.";
+
+              document.getElementById("authForm").reset();
+              setMode("customer");
+              message.textContent = "Registration successful! Please log in.";
+              message.style.color = "green";
+              return;
+            }
+
+            const expectedRole = mode === "admin" ? "admin" : "customer";
+
+            if (data.user.role !== expectedRole) {
+              throw new Error("You are not authorized for this login.");
+            }
+
+            localStorage.setItem("dineflowToken", data.token);
+            localStorage.setItem("dineflowUser", JSON.stringify(data.user));
+
+            message.style.color = "green";
+            message.textContent = "Login successful!";
+
+            window.location.href =
+              expectedRole === "admin" ? "admin-dashboard.html" : "index.html";
+          } catch (error) {
+            message.textContent = error.message;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = mode === "register" ? "Register" : "Login";
+          }
+        });
+    </script>
+  </body>
+</html>

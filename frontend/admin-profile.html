@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Admin Profile</title>
+    <link rel="stylesheet" href="admin-profile.css" />
+  </head>
+  <body>
+    <div class="profile-container">
+      <h1>👤 Admin Profile</h1>
+      <p>View and update your account details</p>
+
+      <form id="profileForm">
+        <label>Admin Name</label>
+        <input type="text" id="adminName" required />
+
+        <label>Email Address</label>
+        <input type="email" id="adminEmail" required />
+
+        <button type="submit">Update Profile</button>
+      </form>
+
+      <hr />
+
+      <h2>Change Password</h2>
+
+      <form id="passwordForm">
+        <label>Current Password</label>
+        <input type="password" id="currentPassword" required />
+
+        <label>New Password</label>
+        <input type="password" id="newPassword" minlength="8" required />
+
+        <button type="submit">Change Password</button>
+      </form>
+
+      <p id="message"></p>
+
+      <a href="admin-dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <script src="admin-profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+.orders-container {
+  padding: 30px;
+  background: #fffaf5;
+  min-height: 100vh;
+}
+
+.orders-container h1 {
+  color: #d35400;
+  text-align: center;
+}
+
+.orders-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.order-card {
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 650px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: #fff0d9;
+  color: #b76b00;
+  font-weight: bold;
+}
+
+.status.preparing {
+  background: #e3efff;
+  color: #1764b0;
+}
+
+.status.ready {
+  background: #e5f5e8;
+  color: #218838;
+}
+
+.status.completed {
+  background: #dff5ed;
+  color: #08794d;
+}
+
+.order-items {
+  border-top: 1px solid #ddd;
+  margin-top: 15px;
+  padding-top: 10px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.order-total {
+  text-align: right;
+  color: #d35400;
+  margin-top: 15px;
+}
+
+.no-orders {
+  text-align: center;
+  margin-top: 50px;
+  color: #777;
+}
+/* Refresh Button */
+
+.refresh-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 25px;
+  background: #d35400;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.refresh-btn:hover {
+  background: #a84300;
+}
+
+/* Order Progress */
+
+.progress-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  padding: 15px 0;
+}
+
+.progress-step {
+  text-align: center;
+  flex: 1;
+  color: #999;
+  font-size: 13px;
+}
+
+.progress-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ddd;
+  color: #555;
+  margin: 0 auto 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.progress-step.active {
+  color: #d35400;
+  font-weight: bold;
+}
+
+.progress-step.active .progress-circle {
+  background: #d35400;
+  color: white;
+}

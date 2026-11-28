@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Admin Notifications</title>
+
+    <link rel="stylesheet" href="admin-notifications.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔔 Admin Notifications</h1>
+        <p>Stay updated with customer orders and reservations</p>
+      </header>
+
+      <a href="admin-dashboard.html" class="back-btn"> ← Back to Dashboard </a>
+
+      <div class="notification-header">
+        <h2>Recent Activities</h2>
+        <button id="refreshBtn" onclick="loadNotifications()">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div id="notification-count">Loading notifications...</div>
+
+      <div id="notifications-container"></div>
+    </div>
+
+    <script src="admin-notifications.js"></script>
+  </body>
+</html>

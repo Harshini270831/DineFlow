@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Security Settings</title>
+
+    <link rel="stylesheet" href="admin-security.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🔐 Security Settings</h1>
+      <p class="subtitle">Manage your DineFlow admin account security.</p>
+
+      <!-- Account Security -->
+      <div class="security-card">
+        <h2>Account Security Status</h2>
+
+        <p>Account Status: <span id="accountStatus">Checking...</span></p>
+
+        <p>Failed Login Attempts: <span id="failedAttempts">0</span></p>
+
+        <p>Account Lock Status: <span id="lockStatus">Checking...</span></p>
+      </div>
+
+      <!-- Password Security -->
+      <div class="security-card">
+        <h2>Password Security</h2>
+
+        <form id="passwordForm">
+          <label>Current Password</label>
+          <input type="password" id="currentPassword" required />
+
+          <label>New Password</label>
+          <input type="password" id="newPassword" required />
+
+          <label>Confirm New Password</label>
+          <input type="password" id="confirmPassword" required />
+
+          <button type="submit">Change Password</button>
+        </form>
+
+        <p id="message"></p>
+      </div>
+
+      <a href="admin-dashboard.html" class="back-btn"> ← Back to Dashboard </a>
+    </div>
+
+    <script src="admin-security.js"></script>
+  </body>
+</html>

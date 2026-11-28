@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DineFlow - Admin Reservations</title>
+
+    <link rel="stylesheet" href="admin-reservations.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>🍽️ DineFlow Admin</h1>
+      <p>Table Reservation Management</p>
+    </header>
+
+    <nav>
+      <a href="admin.html">Orders</a>
+      <a href="admin-reservations.html">Reservations</a>
+      <a href="index.html">Home</a>
+    </nav>
+
+    <main>
+      <h2>Customer Reservations 📅</h2>
+
+      <button onclick="loadReservations()">🔄 Refresh Reservations</button>
+
+      <div id="reservations-container">Loading reservations...</div>
+    </main>
+
+    <footer>
+      <p>© 2026 DineFlow</p>
+    </footer>
+
+    <script src="admin-reservations.js"></script>
+    <script>
+      const token = localStorage.getItem("dineflowToken");
+      const user = JSON.parse(localStorage.getItem("dineflowUser") || "null");
+
+      if (!token || !user || user.role !== "admin") {
+        alert("Access denied! Admin login required.");
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>

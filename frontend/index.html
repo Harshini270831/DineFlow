@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Food Ordering</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>🍽️ DineFlow</h1>
+      <p>Delicious food, delivered with love!</p>
+    </header>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="tables.html">📅 Reserve a Table</a>
+      <a href="orders.html">My Orders</a>
+    </nav>
+
+    <main>
+      <h2 id="menu">Explore Our Menu</h2>
+
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search your favourite food..."
+      />
+
+      <div id="food-list"></div>
+
+      <section id="cart-section">
+        <h2>My Shopping Cart 🛒</h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="cart-total">Total: ₹0</h3>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 DineFlow</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

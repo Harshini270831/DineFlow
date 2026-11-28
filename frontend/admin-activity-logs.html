@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DineFlow - Admin Activity Logs</title>
+
+    <link rel="stylesheet" href="admin-activity-logs.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>📋 Admin Activity Logs</h1>
+
+      <p class="subtitle">
+        Monitor, search and manage all administrator activities.
+      </p>
+
+      <div class="activity-card">
+        <div class="top-section">
+          <h2>Recent Activities</h2>
+
+          <div class="action-buttons">
+            <button onclick="loadActivities()">🔄 Refresh</button>
+
+            <button onclick="exportCSV()">📥 Export CSV</button>
+
+            <button class="clear-btn" onclick="clearActivities()">
+              🗑️ Clear Logs
+            </button>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="filters">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search by admin name or action..."
+          />
+
+          <!-- Category Filter -->
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Login">Login</option>
+            <option value="Logout">Logout</option>
+            <option value="Food">Food</option>
+            <option value="Order">Order</option>
+            <option value="Reservation">Reservation</option>
+            <option value="Profile">Profile</option>
+            <option value="Security">Security</option>
+            <option value="Settings">Settings</option>
+          </select>
+
+          <!-- Date Filter -->
+          <input type="date" id="dateFilter" />
+
+          <button onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <!-- Activity Count -->
+        <p id="activityCount">Total Activities: 0</p>
+
+        <!-- Activity List -->
+        <div id="activityList">Loading activities...</div>
+      </div>
+
+      <a href="admin-dashboard.html" class="back-btn"> ← Back to Dashboard </a>
+    </div>
+
+    <script src="admin-activity-logs.js"></script>
+  </body>
+</html>

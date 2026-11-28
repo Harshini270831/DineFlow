@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DineFlow - Customer Management</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f4f4;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #222;
+        margin-bottom: 10px;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin: 20px 0;
+        padding: 10px 20px;
+        background: #e53935;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+
+      .customer-card {
+        background: #fafafa;
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+      }
+
+      .customer-card h3 {
+        color: #e65100;
+        margin-bottom: 12px;
+      }
+
+      .customer-card p {
+        margin: 8px 0;
+        color: #444;
+      }
+
+      #customer-list {
+        margin-top: 20px;
+      }
+
+      .message {
+        margin-top: 15px;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>👥 Customer Management</h1>
+
+      <p>View all registered customers and their order details.</p>
+
+      <a href="admin-dashboard.html" class="back-btn"> ← Back to Dashboard </a>
+
+      <h2>All Customers</h2>
+
+      <div id="customer-list">
+        <p class="message">Loading customers...</p>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("dineflowToken");
+      const user = JSON.parse(localStorage.getItem("dineflowUser") || "null");
+
+      if (!token || !user || user.role !== "admin") {
+        alert("Please login as Admin!");
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <script src="admin-customers.js"></script>
+  </body>
+</html>

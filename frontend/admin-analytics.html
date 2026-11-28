@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DineFlow - Sales Analytics</title>
+
+    <link rel="stylesheet" href="admin-analytics.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>📊 Sales Analytics Dashboard</h1>
+        <p>Analyze your restaurant's sales performance</p>
+      </header>
+
+      <a href="admin-dashboard.html" class="back-btn"> ← Back to Dashboard </a>
+
+      <h2>Sales Performance</h2>
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h3>Daily Sales</h3>
+          <canvas id="dailyChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+          <h3>Weekly Sales</h3>
+          <canvas id="weeklyChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+          <h3>Monthly Sales</h3>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+          <h3>Top 5 Best-Selling Foods</h3>
+          <div id="top-foods">Loading food sales...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin-analytics.js"></script>
+  </body>
+</html>

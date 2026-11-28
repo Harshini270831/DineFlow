@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css" />
+    <a href="admin-revenue.html">💰 Revenue Reports</a>
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2>🍽 DineFlow</h2>
+
+      <a href="admin-dashboard.html" class="active">Dashboard</a>
+      <a href="admin-reservations.html">Reservations</a>
+      <a href="admin-orders.html">Orders</a>
+      <a href="admin-foods.html">Manage Foods</a>
+      <a href="admin-customers.html">Customers</a>
+      <a href="index.html">Customer Website</a>
+      <a href="admin-profile.html">👤 Admin Profile</a>
+      <a href="admin-revenue.html">💰 Revenue Reports</a>
+      <a href="admin-analytics.html">📊 Sales Analytics</a>
+      <a href="admin-notifications.html">🔔 Notifications</a>
+      <a href="admin-settings.html">⚙️ Restaurant Settings</a>
+      <a href="admin-security.html">🔐 Security Settings</a>
+      <a href="admin-activity-logs.html">📋 Activity Logs</a>
+      <a href="index.html" onclick="logout(event)">Logout</a>
+    </div>
+    <div class="main-content">
+      <header>
+        <h1>DineFlow restaurant management</h1>
+        <p>Welcome back, Admin!</p>
+      </header>
+
+      <h2>Overview</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Reservations</h3>
+          <h1>📅</h1>
+          <h2 id="totalReservations">0</h2>
+          <p>Manage bookings</p>
+          <a href="admin-reservations.html">View Reservations</a>
+        </div>
+
+        <div class="card">
+          <h3>Total Orders</h3>
+          <h1>🛒</h1>
+          <h2 id="totalOrders">0</h2>
+          <p>Manage customer orders</p>
+          <a href="admin-orders.html">View Orders</a>
+        </div>
+
+        <div class="card">
+          <h3>Food Items</h3>
+          <h1>🍕</h1>
+          <h2 id="totalFoods">0</h2>
+          <p>Manage restaurant menu</p>
+          <a href="admin-foods.html">Manage Foods</a>
+        </div>
+
+        <div class="card">
+          <h3>Customers</h3>
+          <h1>👥</h1>
+          <h2 id="totalCustomers">0</h2>
+          <p>Customer management</p>
+          <a href="admin-customers.html">View Customers</a>
+        </div>
+      </div>
+
+      <div class="welcome">
+        <h2>Welcome to DineFlow!</h2>
+        <p>
+          Manage your restaurant reservations, orders and food menu from one
+          place.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("dineflowToken");
+      const user = JSON.parse(localStorage.getItem("dineflowUser") || "null");
+
+      if (!token || !user || user.role !== "admin") {
+        alert("Access denied! Admin login required.");
+        window.location.href = "login.html";
+      }
+
+      async function logout(event) {
+        event.preventDefault();
+
+        const token = localStorage.getItem("dineflowToken");
+
+        try {
+          if (token) {
+            await fetch("http://localhost:5000/api/activity-logs", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify({
+                action: "Admin Logout",
+                description: "Admin logged out of DineFlow successfully",
+                category: "Logout",
+              }),
+            });
+          }
+        } catch (error) {
+          console.error("Logout activity logging failed:", error);
+        } finally {
+          localStorage.removeItem("dineflowToken");
+          localStorage.removeItem("dineflowUser");
+
+          window.location.href = "index.html";
+        }
+      }
+    </script>
+
+    <script src="admin-dashboard.js"></script>
+  </body>
+</html>

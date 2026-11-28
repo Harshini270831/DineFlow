@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineFlow - Admin Settings</title>
+    <link rel="stylesheet" href="admin-settings.css" />
+  </head>
+  <body>
+    <div class="settings-container">
+      <h1>⚙️ Restaurant Settings</h1>
+      <p>Manage your restaurant information</p>
+
+      <form id="settingsForm">
+        <label>Restaurant Name</label>
+        <input type="text" id="restaurantName" required />
+
+        <label>Restaurant Address</label>
+        <textarea id="address" required></textarea>
+
+        <label>Contact Number</label>
+        <input type="tel" id="phone" required />
+
+        <label>Restaurant Email</label>
+        <input type="email" id="email" required />
+
+        <label>Opening Time</label>
+        <input type="time" id="openingTime" required />
+
+        <label>Closing Time</label>
+        <input type="time" id="closingTime" required />
+
+        <button type="submit">Save Settings</button>
+      </form>
+
+      <p id="message"></p>
+
+      <a href="admin-dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <script src="admin-settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DineFlow - Revenue Reports</title>
+
+    <link rel="stylesheet" href="admin-revenue.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>💰 Sales & Revenue Reports</h1>
+        <p>Track your restaurant's financial performance</p>
+      </header>
+
+      <a href="admin-dashboard.html" class="back-btn"> ← Back to Dashboard </a>
+
+      <h2>Revenue Overview</h2>
+
+      <div class="revenue-cards">
+        <div class="card">
+          <h3>Total Revenue</h3>
+          <h1>💰</h1>
+          <h2 id="totalRevenue">₹0</h2>
+          <p>All completed orders</p>
+        </div>
+
+        <div class="card">
+          <h3>Today's Revenue</h3>
+          <h1>📅</h1>
+          <h2 id="todayRevenue">₹0</h2>
+          <p>Today's sales</p>
+        </div>
+
+        <div class="card">
+          <h3>Weekly Revenue</h3>
+          <h1>📊</h1>
+          <h2 id="weeklyRevenue">₹0</h2>
+          <p>This week's sales</p>
+        </div>
+
+        <div class="card">
+          <h3>Monthly Revenue</h3>
+          <h1>🗓️</h1>
+          <h2 id="monthlyRevenue">₹0</h2>
+          <p>This month's sales</p>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2>Revenue Summary</h2>
+        <p id="reportMessage">Loading revenue reports...</p>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("dineflowToken");
+      const user = JSON.parse(localStorage.getItem("dineflowUser") || "null");
+
+      if (!token || !user || user.role !== "admin") {
+        alert("Please login as Admin!");
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <script src="admin-revenue.js"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff8f0;
+}
+
+header {
+  background: #d35400;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+nav {
+  background: #333;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 15px;
+}
+
+nav a:hover {
+  color: orange;
+}
+
+main {
+  padding: 30px;
+}
+
+main h2 {
+  text-align: center;
+  color: #d35400;
+  margin-bottom: 25px;
+}
+
+button {
+  display: block;
+  margin: 20px auto;
+  background: #d35400;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a84300;
+}
+
+.reservation-card {
+  background: white;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.reservation-card h3 {
+  color: #d35400;
+  margin-bottom: 15px;
+}
+
+.reservation-card p {
+  margin: 12px 0;
+}
+
+.reservation-status {
+  display: inline-block;
+  background: #e5f5e8;
+  color: #218838;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.cancel-btn {
+  background: #dc3545;
+}
+
+.cancel-btn:hover {
+  background: #a71d2a;
+}
+
+.no-reservations {
+  text-align: center;
+  color: #777;
+  margin: 50px;
+}
+
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+.cancel-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background-color: #b02a37;
+}
